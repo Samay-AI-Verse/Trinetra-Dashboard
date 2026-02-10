@@ -2,10 +2,9 @@
 // 0. API CONFIGURATION
 // ==========================================
 const API_CONFIG = {
-    // Use environment variable if available (Netlify), otherwise default to localhost
-    baseUrl: window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-        ? 'http://localhost:8000'
-        : (window.ENV?.API_URL || 'https://trinetra-backend.onrender.com'),
+    // Use ngrok URL for development (accessible from physical devices)
+    // Change back to localhost:8000 if testing only on same machine
+    baseUrl: 'https://overprosperous-aviana-nontextually.ngrok-free.dev',
 
     get wsUrl() {
         // WebSocket URL based on HTTP/HTTPS
@@ -91,6 +90,12 @@ function connectWebSocket() {
                 handleDroneUpdate(data);
             } else if (data.type === 'officer_location_update' || data.type === 'officer_status') {
                 handleOfficerUpdate(data);
+            } else if (data.type === 'officer_sos_alert') {
+                handleSOSAlert(data);
+            } else if (data.type === 'officer_sos_cancelled') {
+                handleSOSCancelled(data);
+            } else if (data.type === 'notification') {
+                handleNotification(data);
             }
         } catch (e) {
             console.error('Error parsing WebSocket message:', e);
